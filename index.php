@@ -24,14 +24,39 @@ function errorMsg($field, $errors) {
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f2f4f7;
+        }
+
+        .form-container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #243b64;
+            margin-bottom: 25px;
+        }
+
+        .required {
+            color: red;
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
 <div class="container">
-    <div class="bg-white rounded-3 shadow-sm p-4 my-5 mx-auto" style="max-width: 650px;">
+    <div class="form-container">
 
-        <h2 class="text-center text-primary-emphasis mb-4">Borang Permohonan Biasiswa</h2>
+        <h2>Borang Permohonan Biasiswa</h2>
 
         <p class="text-muted text-center">
             Sila lengkapkan semua maklumat di bawah.
@@ -48,7 +73,7 @@ function errorMsg($field, $errors) {
 
             <div class="mb-3">
                 <label class="form-label">
-                    Nama Penuh <span class="text-danger">*</span>
+                    Nama Penuh <span class="required">*</span>
                 </label>
 
                 <input type="text" name="nama" class="form-control"
@@ -61,7 +86,7 @@ function errorMsg($field, $errors) {
 
             <div class="mb-3">
                 <label class="form-label">
-                    No. Kad Pengenalan <span class="text-danger">*</span>
+                    No. Kad Pengenalan <span class="required">*</span>
                 </label>
 
                 <input type="text" name="ic" class="form-control"
@@ -75,7 +100,7 @@ function errorMsg($field, $errors) {
 
             <div class="mb-3">
                 <label class="form-label">
-                    Alamat Email <span class="text-danger">*</span>
+                    Alamat Email <span class="required">*</span>
                 </label>
 
                 <input type="email" name="email" class="form-control"
@@ -88,7 +113,7 @@ function errorMsg($field, $errors) {
 
             <div class="mb-3">
                 <label class="form-label">
-                    No. Telefon <span class="text-danger">*</span>
+                    No. Telefon <span class="required">*</span>
                 </label>
 
                 <input type="text" name="telefon" class="form-control"
@@ -102,7 +127,7 @@ function errorMsg($field, $errors) {
 
             <div class="mb-3">
                 <label class="form-label">
-                    Nama Institusi <span class="text-danger">*</span>
+                    Nama Institusi <span class="required">*</span>
                 </label>
 
                 <input type="text" name="institusi" class="form-control"
@@ -115,7 +140,7 @@ function errorMsg($field, $errors) {
 
             <div class="mb-3">
                 <label class="form-label">
-                    Nama Kursus <span class="text-danger">*</span>
+                    Nama Kursus <span class="required">*</span>
                 </label>
 
                 <input type="text" name="kursus" class="form-control"
@@ -128,7 +153,7 @@ function errorMsg($field, $errors) {
 
             <div class="mb-3">
                 <label class="form-label">
-                    Sebab Memohon Biasiswa <span class="text-danger">*</span>
+                    Sebab Memohon Biasiswa <span class="required">*</span>
                 </label>
 
                 <textarea name="sebab" class="form-control" rows="4"><?= oldValue('sebab', $old) ?></textarea>
