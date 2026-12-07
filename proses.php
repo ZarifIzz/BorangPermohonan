@@ -1,108 +1,353 @@
+
 <?php
+
+// ---------- SESSION ----------
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/'
+]);
+
 session_start();
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: index.php');
+
+// Tempoh Cookies: 5 saat
+define('TEMPOH_COOKIES', 30);
+
+
+// ---------- CLEAR SESSION ----------
+if (isset($_GET['clear']) && $_GET['clear'] === 'session') {
+
+    unset($_SESSION['data']);
+
     exit;
 }
 
-$fields = ['nama', 'ic', 'email', 'telefon', 'institusi', 'kursus', 'sebab'];
-$old = [];
-foreach ($fields as $field) {
-    $old[$field] = trim($_POST[$field] ?? '');
+
+// Pastikan request POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+
+    header("Location: index.php");
+
+    exit;
 }
+
+
+// ---------- AMBIL DATA BORANG ----------
+
+$data = [
+
+    'nama_penuh' => trim($_POST['nama_penuh'] ?? ''),
+
+    'email' => trim($_POST['email'] ?? ''),
+
+    'cgpa' => trim($_POST['cgpa'] ?? ''),
+
+    'no_kp' => trim($_POST['no_kp'] ?? ''),
+
+    'pendapatan' => trim($_POST['pendapatan'] ?? ''),
+
+    'tarikh_mohon' => trim($_POST['tarikh_mohon'] ?? ''),
+
+    'semester' => trim($_POST['semester'] ?? ''),
+
+    'no_matrik' => trim($_POST['no_matrik'] ?? '')
+
+];
+
+
+// ---------- VALIDATION ----------
 
 $errors = [];
 
-if ($old['nama'] === '') {
-    $errors['nama'] = 'Nama penuh wajib diisi.';
-} elseif (mb_strlen($old['nama']) > 100) {
-    $errors['nama'] = 'Nama penuh tidak boleh melebihi 100 aksara.';
+
+// Nama Penuh
+if ($data['nama_penuh'] === '') {
+
+    $errors['nama_penuh'] = 'Nama penuh wajib diisi';
+
 }
 
-$icClean = preg_replace('/\D/', '', $old['ic']);
-if ($old['ic'] === '') {
-    $errors['ic'] = 'No. kad pengenalan wajib diisi.';
-} elseif (!preg_match('/^\d{12}$/', $icClean)) {
-    $errors['ic'] = 'No. kad pengenalan mesti tepat 12 digit nombor.';
+
+// Email
+if ($data['email'] === '') {
+
+    $errors['email'] = 'Email wajib diisi';
+
+} elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+
+    $errors['email'] = 'Format email tidak sah';
+
 }
 
-if ($old['email'] === '') {
-    $errors['email'] = 'Alamat email wajib diisi.';
-} elseif (!filter_var($old['email'], FILTER_VALIDATE_EMAIL)) {
-    $errors['email'] = 'Format alamat email tidak sah.';
-} elseif (mb_strlen($old['email']) > 100) {
-    $errors['email'] = 'Alamat email tidak boleh melebihi 100 aksara.';
+
+// CGPA
+if ($data['cgpa'] === '') {
+
+    $errors['cgpa'] = 'CGPA wajib diisi';
+
+} elseif (
+    !is_numeric($data['cgpa']) ||
+    $data['cgpa'] < 0 ||
+    $data['cgpa'] > 4
+) {
+
+    $errors['cgpa'] = 'CGPA mestilah antara 0.00 hingga 4.00';
+
 }
 
-$telClean = preg_replace('/[^\d+]/', '', $old['telefon']);
-if ($old['telefon'] === '') {
-    $errors['telefon'] = 'No. telefon wajib diisi.';
-} elseif (!preg_match('/^\+?\d{9,15}$/', $telClean)) {
-    $errors['telefon'] = 'No. telefon tidak sah (9 hingga 15 digit).';
+
+// No KP
+if ($data['no_kp'] === '') {
+
+    $errors['no_kp'] = 'No. KP wajib diisi';
+
+} elseif (!preg_match('/^\d{6}-?\d{2}-?\d{4}$/', $data['no_kp'])) {
+
+    $errors['no_kp'] = 'Format No. KP tidak sah';
+
 }
 
-if ($old['institusi'] === '') {
-    $errors['institusi'] = 'Nama institusi wajib diisi.';
-} elseif (mb_strlen($old['institusi']) > 100) {
-    $errors['institusi'] = 'Nama institusi tidak boleh melebihi 100 aksara.';
+
+// Pendapatan
+if ($data['pendapatan'] === '') {
+
+    $errors['pendapatan'] = 'Pendapatan wajib diisi';
+
+} elseif (
+    !is_numeric($data['pendapatan']) ||
+    $data['pendapatan'] < 0
+) {
+
+    $errors['pendapatan'] = 'Pendapatan tidak sah';
+
 }
 
-if ($old['kursus'] === '') {
-    $errors['kursus'] = 'Nama kursus wajib diisi.';
-} elseif (mb_strlen($old['kursus']) > 100) {
-    $errors['kursus'] = 'Nama kursus tidak boleh melebihi 100 aksara.';
+
+// Tarikh Mohon
+if ($data['tarikh_mohon'] === '') {
+
+    $errors['tarikh_mohon'] = 'Tarikh mohon wajib diisi';
+
+} else {
+
+    $tarikh = DateTime::createFromFormat(
+        'Y-m-d',
+        $data['tarikh_mohon']
+    );
+
+    if (
+        !$tarikh ||
+        $tarikh->format('Y-m-d') !== $data['tarikh_mohon']
+    ) {
+
+        $errors['tarikh_mohon'] = 'Tarikh tidak sah';
+
+    }
+
 }
 
-if ($old['sebab'] === '') {
-    $errors['sebab'] = 'Sebab memohon biasiswa wajib diisi.';
-}
 
-if (!empty($errors)) {
-    $_SESSION['errors'] = $errors;
-    $_SESSION['old'] = $old;
-    header('Location: index.php');
-    exit;
-}
+// Semester
+$semester_sah = [
 
-// Konfigurasi pangkalan data
-$host = '127.0.0.1';
-$dbname = 'biasiswa_db';
-$username = 'root';
-$password = '';
-$charset = 'utf8mb4';
+    'Sem 1',
+    'Sem 2',
+    'Sem 3',
+    'Sem 4',
+    'Sem 5'
 
-$dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";
-$options = [
-    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    PDO::ATTR_EMULATE_PREPARES   => false,
 ];
 
-try {
-    $pdo = new PDO($dsn, $username, $password, $options);
+if (!in_array($data['semester'], $semester_sah, true)) {
 
-    $sql = "INSERT INTO permohonan (nama, ic, email, telefon, institusi, kursus, sebab)
-            VALUES (:nama, :ic, :email, :telefon, :institusi, :kursus, :sebab)";
+    $errors['semester'] = 'Sila pilih semester';
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        ':nama'      => $old['nama'],
-        ':ic'        => $icClean,
-        ':email'     => $old['email'],
-        ':telefon'   => substr($telClean, 0, 15),
-        ':institusi' => $old['institusi'],
-        ':kursus'    => $old['kursus'],
-        ':sebab'     => $old['sebab'],
-    ]);
+}
 
-    $_SESSION['success'] = 'Permohonan biasiswa anda telah berjaya dihantar.';
-    header('Location: index.php');
+
+// No Matrik
+if ($data['no_matrik'] === '') {
+
+    $errors['no_matrik'] = 'No. matrik wajib diisi';
+
+}
+
+
+// ---------- JIKA ADA ERROR ----------
+
+if ($errors) {
+
+    $_SESSION['errors'] = $errors;
+
+    $_SESSION['old'] = $data;
+
+    header("Location: index.php");
+
     exit;
+
+}
+
+
+// ---------- 1. SIMPAN DALAM SESSION ----------
+
+$_SESSION['data'] = $data;
+
+
+// ---------- 2. SIMPAN DALAM COOKIES ----------
+
+setcookie(
+
+    'data',
+
+    json_encode($data),
+
+    time() + TEMPOH_COOKIES,
+
+    '/'
+
+);
+
+
+// ---------- 3. SIMPAN DALAM MYSQL ----------
+
+try {
+
+    // Connect MySQL
+    $pdo = new PDO(
+
+        "mysql:host=localhost;charset=utf8mb4",
+
+        "root",
+
+        ""
+
+    );
+
+    $pdo->setAttribute(
+
+        PDO::ATTR_ERRMODE,
+
+        PDO::ERRMODE_EXCEPTION
+
+    );
+
+
+    // Create Database
+    $pdo->exec(
+
+        "CREATE DATABASE IF NOT EXISTS permohonan_db"
+
+    );
+
+    $pdo->exec("USE permohonan_db");
+
+
+    // Create Table
+    $pdo->exec("
+
+        CREATE TABLE IF NOT EXISTS permohonan (
+
+            id INT AUTO_INCREMENT PRIMARY KEY,
+
+            nama_penuh VARCHAR(150) NOT NULL,
+
+            email VARCHAR(100) NOT NULL,
+
+            cgpa DECIMAL(3,2) NOT NULL,
+
+            no_kp VARCHAR(20) NOT NULL,
+
+            pendapatan DECIMAL(10,2) NOT NULL,
+
+            tarikh_mohon DATE NOT NULL,
+
+            semester VARCHAR(10) NOT NULL,
+
+            no_matrik VARCHAR(30) NOT NULL,
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+        )
+
+    ");
+
+
+    // Insert Data
+    $stmt = $pdo->prepare("
+
+        INSERT INTO permohonan
+
+        (
+
+            nama_penuh,
+
+            email,
+
+            cgpa,
+
+            no_kp,
+
+            pendapatan,
+
+            tarikh_mohon,
+
+            semester,
+
+            no_matrik
+
+        )
+
+        VALUES
+
+        (
+
+            :nama_penuh,
+
+            :email,
+
+            :cgpa,
+
+            :no_kp,
+
+            :pendapatan,
+
+            :tarikh_mohon,
+
+            :semester,
+
+            :no_matrik
+
+        )
+
+    ");
+
+
+    $stmt->execute($data);
+
 
 } catch (PDOException $e) {
-    $_SESSION['errors'] = ['nama' => 'Ralat pangkalan data berlaku. Sila cuba lagi.'];
-    $_SESSION['old'] = $old;
-    header('Location: index.php');
+
+    $_SESSION['errors'] = [
+
+        'nama_penuh' => 'Ralat MySQL: ' . $e->getMessage()
+
+    ];
+
+    $_SESSION['old'] = $data;
+
+    header("Location: index.php");
+
     exit;
+
 }
+
+
+// ---------- MESEJ BERJAYA ----------
+
+$_SESSION['flash'] = 'Permohonan biasiswa berjaya dihantar!';
+
+header("Location: index.php");
+
+exit;
+
+?>
