@@ -10,7 +10,7 @@ session_set_cookie_params([
 session_start();
 
 
-// Tempoh Cookies: 5 saat
+// Tempoh Cookies: 30 saat
 define('TEMPOH_COOKIES', 30);
 
 
