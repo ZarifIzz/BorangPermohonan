@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 
@@ -12,7 +13,6 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
-
 
 <body class="bg-light">
 
@@ -36,7 +36,6 @@
 
         </button>
 
-
         <button type="submit"
             name="papar"
             value="cookies"
@@ -45,7 +44,6 @@
             Cookies
 
         </button>
-
 
         <button type="submit"
             name="papar"
@@ -57,7 +55,6 @@
         </button>
 
     </form>
-
 
 
     <!-- BORANG PERMOHONAN BIASISWA -->
@@ -109,7 +106,7 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Nama Penuh *
+                        Nama Penuh <span class="text-danger">*</span>
                     </label>
 
                     <input type="text"
@@ -128,7 +125,7 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Email *
+                        Email <span class="text-danger">*</span>
                     </label>
 
                     <input type="email"
@@ -147,7 +144,7 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        CGPA Terkini *
+                        CGPA Terkini <span class="text-danger">*</span>
                     </label>
 
                     <input type="number"
@@ -169,7 +166,7 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        No. KP *
+                        No. KP <span class="text-danger">*</span>
                     </label>
 
                     <input type="text"
@@ -188,7 +185,7 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Pendapatan (RM) *
+                        Pendapatan (RM) <span class="text-danger">*</span>
                     </label>
 
                     <input type="number"
@@ -209,7 +206,7 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Tarikh Mohon *
+                        Tarikh Mohon <span class="text-danger">*</span>
                     </label>
 
                     <input type="date"
@@ -227,7 +224,7 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Semester *
+                        Semester <span class="text-danger">*</span>
                     </label>
 
                     <select name="semester"
@@ -260,7 +257,7 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        No. Matrik *
+                        No. Matrik <span class="text-danger">*</span>
                     </label>
 
                     <input type="text"
@@ -298,7 +295,7 @@
 
                     <div>
                         <b>Cookies:</b>
-                        Data hilang selepas 5 saat
+                        Data hilang selepas 30 saat
                     </div>
 
                     <div>
@@ -316,8 +313,7 @@
     </form>
 
 
-
-    <!-- PAPAR MAKLUMAT BERDASARKAN SESSION / COOKIES / MYSQL -->
+    <!-- PAPAR MAKLUMAT SESSION / COOKIES / MYSQL -->
 
     <?php if ($papar !== '' || $flash): ?>
 
@@ -434,7 +430,6 @@
 </div>
 </div>
 </div>
-
 
 </body>
 </html>
