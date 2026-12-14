@@ -1,3 +1,4 @@
+
 <?php
 
 // ---------- SESSION ----------
@@ -9,8 +10,8 @@ session_set_cookie_params([
 session_start();
 
 
-// Tempoh Cookies: 30 saat
-define('TEMPOH_COOKIES', 30);
+// Tempoh Cookies: 5 minit
+define('TEMPOH_COOKIES', 300);
 
 
 // ---------- CLEAR SESSION ----------

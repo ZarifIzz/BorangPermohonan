@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 
@@ -281,10 +280,9 @@
                 </button>
 
 
+                <!-- HR DAN PENERANGAN STORAN -->
+
                 <hr>
-
-
-                <!-- PENERANGAN STORAN -->
 
                 <div class="small text-muted">
 
@@ -295,7 +293,7 @@
 
                     <div>
                         <b>Cookies:</b>
-                        Data hilang selepas 30 saat
+                        Data hilang selepas 5 minit
                     </div>
 
                     <div>
