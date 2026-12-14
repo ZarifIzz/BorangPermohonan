@@ -1,4 +1,3 @@
-
 <?php
 
 // ---------- SESSION ----------
@@ -234,9 +233,7 @@ try {
 
     // Create Database
     $pdo->exec(
-
         "CREATE DATABASE IF NOT EXISTS permohonan_db"
-
     );
 
     $pdo->exec("USE permohonan_db");
@@ -272,57 +269,124 @@ try {
     ");
 
 
-    // Insert Data
-    $stmt = $pdo->prepare("
+    // ---------- SEMAK REKOD MYSQL ----------
 
-        INSERT INTO permohonan
+    $semak = $pdo->query("
 
-        (
+        SELECT id FROM permohonan
 
-            nama_penuh,
+        ORDER BY id ASC
 
-            email,
-
-            cgpa,
-
-            no_kp,
-
-            pendapatan,
-
-            tarikh_mohon,
-
-            semester,
-
-            no_matrik
-
-        )
-
-        VALUES
-
-        (
-
-            :nama_penuh,
-
-            :email,
-
-            :cgpa,
-
-            :no_kp,
-
-            :pendapatan,
-
-            :tarikh_mohon,
-
-            :semester,
-
-            :no_matrik
-
-        )
+        LIMIT 1
 
     ");
 
+    $rekod = $semak->fetch(PDO::FETCH_ASSOC);
 
-    $stmt->execute($data);
+
+    if ($rekod) {
+
+        // ---------- UPDATE DATA ----------
+
+        $stmt = $pdo->prepare("
+
+            UPDATE permohonan SET
+
+                nama_penuh = :nama_penuh,
+
+                email = :email,
+
+                cgpa = :cgpa,
+
+                no_kp = :no_kp,
+
+                pendapatan = :pendapatan,
+
+                tarikh_mohon = :tarikh_mohon,
+
+                semester = :semester,
+
+                no_matrik = :no_matrik
+
+            WHERE id = :id
+
+        ");
+
+        $data['id'] = $rekod['id'];
+
+        $stmt->execute($data);
+
+
+        // Pastikan hanya satu rekod disimpan
+        $padam = $pdo->prepare("
+
+            DELETE FROM permohonan
+
+            WHERE id != :id
+
+        ");
+
+        $padam->execute([
+
+            'id' => $rekod['id']
+
+        ]);
+
+    } else {
+
+        // ---------- INSERT DATA PERTAMA ----------
+
+        $stmt = $pdo->prepare("
+
+            INSERT INTO permohonan
+
+            (
+
+                nama_penuh,
+
+                email,
+
+                cgpa,
+
+                no_kp,
+
+                pendapatan,
+
+                tarikh_mohon,
+
+                semester,
+
+                no_matrik
+
+            )
+
+            VALUES
+
+            (
+
+                :nama_penuh,
+
+                :email,
+
+                :cgpa,
+
+                :no_kp,
+
+                :pendapatan,
+
+                :tarikh_mohon,
+
+                :semester,
+
+                :no_matrik
+
+            )
+
+        ");
+
+        $stmt->execute($data);
+
+    }
 
 
 } catch (PDOException $e) {
