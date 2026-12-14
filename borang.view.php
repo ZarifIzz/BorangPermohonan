@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 
@@ -67,10 +68,6 @@
                 <h3 class="mb-1">
                     BORANG PERMOHONAN BIASISWA
                 </h3>
-
-                <p class="mb-0">
-                    Sila lengkapkan maklumat permohonan anda
-                </p>
 
             </div>
 
@@ -280,149 +277,11 @@
                 </button>
 
 
-                <!-- HR DAN PENERANGAN STORAN -->
-
-                <hr>
-
-                <div class="small text-muted">
-
-                    <div>
-                        <b>Session:</b>
-                        Data hilang selepas browser ditutup
-                    </div>
-
-                    <div>
-                        <b>Cookies:</b>
-                        Data hilang selepas 5 minit
-                    </div>
-
-                    <div>
-                        <b>MySQL:</b>
-                        Data kekal dalam database
-                    </div>
-
-                </div>
-
-
             </div>
 
         </div>
 
     </form>
-
-
-    <!-- PAPAR MAKLUMAT SESSION / COOKIES / MYSQL -->
-
-    <?php if ($papar !== '' || $flash): ?>
-
-    <div class="card shadow-sm mt-4">
-
-        <div class="card-header bg-info text-white text-center">
-
-            <h4 class="mb-0">
-
-                <?php
-
-                if ($papar === 'session') {
-                    echo 'Current Session';
-                }
-
-                elseif ($papar === 'cookies') {
-                    echo 'Current Cookies';
-                }
-
-                elseif ($papar === 'mysql') {
-                    echo 'MySQL Data';
-                }
-
-                else {
-                    echo 'Maklumat Permohonan Berjaya';
-                }
-
-                ?>
-
-            </h4>
-
-        </div>
-
-
-        <div class="card-body">
-
-            <?php if (!empty($papar_data)): ?>
-
-                <table class="table table-bordered table-striped">
-
-                    <tr>
-                        <th>Nama Penuh</th>
-                        <td><?= e($papar_data['nama_penuh'] ?? '') ?></td>
-                    </tr>
-
-                    <tr>
-                        <th>Email</th>
-                        <td><?= e($papar_data['email'] ?? '') ?></td>
-                    </tr>
-
-                    <tr>
-                        <th>CGPA</th>
-                        <td><?= e($papar_data['cgpa'] ?? '') ?></td>
-                    </tr>
-
-                    <tr>
-                        <th>No. KP</th>
-                        <td><?= e($papar_data['no_kp'] ?? '') ?></td>
-                    </tr>
-
-                    <tr>
-                        <th>Pendapatan</th>
-                        <td>RM <?= e($papar_data['pendapatan'] ?? '') ?></td>
-                    </tr>
-
-                    <tr>
-                        <th>Tarikh Mohon</th>
-                        <td><?= e($papar_data['tarikh_mohon'] ?? '') ?></td>
-                    </tr>
-
-                    <tr>
-                        <th>Semester</th>
-                        <td><?= e($papar_data['semester'] ?? '') ?></td>
-                    </tr>
-
-                    <tr>
-                        <th>No. Matrik</th>
-                        <td><?= e($papar_data['no_matrik'] ?? '') ?></td>
-                    </tr>
-
-                </table>
-
-            <?php else: ?>
-
-                <div class="alert alert-warning text-center mb-0">
-
-                    <?php
-
-                    if ($papar === 'session') {
-                        echo 'Tiada data session.';
-                    }
-
-                    elseif ($papar === 'cookies') {
-                        echo 'Tiada data cookies. Cookies telah tamat tempoh.';
-                    }
-
-                    else {
-                        echo 'Tiada data MySQL.';
-                    }
-
-                    ?>
-
-                </div>
-
-            <?php endif; ?>
-
-        </div>
-
-    </div>
-
-    <?php endif; ?>
 
 
 </div>
